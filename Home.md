@@ -16,3 +16,20 @@ Il funzionamento è molto simile:
      * connesione al socket per ricevere i dati sal server
      * si mette a video il testo ricevuto
 
+### Il server e cosa fa in dettaglio
+E' un ServerTCP MultiThreaded che attende le richieste di connessioni da diversi Client e li gestisce in modo contemporaneo generando un socket "worker" per ogni connessione, cioè detto in modo semplice puo' gestire piu' di due client alla volta. Il progetto esegue in modo sequenziale queste azioni:
+    * metto il server in ascolto alla porta desiderata;
+    * si crea un ciclo per creareun Socket Worker 
+    * il worker sarebbe accetta la connessione del client, 
+    * si crea un Worker per avere il collegamento attivo, 
+    * si genera un thread per tenere il Worker attivo,
+    * si esegue il tutto.
+    * Si crea una piccola classe per la gestione di tutti i Worker
+    * con l'arrayList vengono continuamente aggiunti e rimossi i Worker, dipende da quanti client si sono connessi.
+    * si crea un piccolo thread "syncronized" per evitare i conflitti tra i vari Worker
+ "SocketWorker.java"
+    * si crea un metodo per ricevere il messaggio appena ricevuto da un client;
+    * si crea un thread per la gestione dei messaggi in input ed in output
+    * e in fine con il thread operativo si aspetta l'arrivo dei messaggi dai client presi dalla variabile messaggio
+
+
