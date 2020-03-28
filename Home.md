@@ -3,7 +3,7 @@ TCP sta per Transmission Control Protocol e fornisce un servizio byte-stream,cio
 ### spiegazione 
 Quando noi avviamo il client (con gia il server attivo se no non funzionerebbe) "ClientTesto.java" che ci servirebbe a connetterci ad un Server usando i socket ed inviare il testo ricevuto dalla linea di comando. Si utilizza un thread per ricevere i messaggi provenienti dal Server. 
 eventi che esegue il ClientTesto.java:
-    * prende l'indirizzo IP del server;
+    **  prende l'indirizzo IP del server;
     * crea il socket;
     * visualizza istruzioni
     * connessione al socket per ricevere i dati dal Server (viene eseguito contemporaneamente agli altri sockets)
